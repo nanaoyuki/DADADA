@@ -1,0 +1,81 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+}
+
+#game-container {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 300px;
+}
+
+/* こだわりポイント(1): 押す文字を見やすく */
+#target-letter {
+    font-size: 120px; /* 非常に大きく表示 */
+    font-weight: bold;
+    color: #333;
+    padding: 40px 0;
+    margin: 20px 0;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    user-select: none; /* テキスト選択を無効化 */
+}
+
+/* こだわりポイント(2): 連続で同じ文字が出た際の視覚フィードバック */
+.flash-animation {
+    /* 一瞬スケールアップして元に戻るアニメーション 
+      これで同じ文字が続いても「切り替わった」ことが分かります
+    */
+    animation: flash 0.15s ease-out;
+}
+
+@keyframes flash {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#info-panel {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+#start-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#start-button:hover {
+    background-color: #0056b3;
+}
+
+/* ユーティリティクラス */
+.hidden {
+    display: none;
+}
+.wrong-feedback {
+    /* 押し間違えた時のフィードバック（任意） */
+    animation: shake 0.3s;
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}

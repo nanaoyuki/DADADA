@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>早押しゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>早押しゲーム</h1>
+
+    <div id="game-container">
+        <div id="target-letter" class="target-display">
+            Press Start
+        </div>
+
+        <div id="info-panel">
+            <div class="info-box">
+                TIME: <span id="time-display">20</span>
+            </div>
+            <div class="info-box">
+                SCORE: <span id="score-display">0</span>
+            </div>
+        </div>
+
+        <button id="start-button">START</button>
+        
+        <div id="result-display" class="hidden"></div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
