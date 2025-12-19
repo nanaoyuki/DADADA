@@ -3,30 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>早押しゲーム</title>
+    <title>打打打</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>早押しゲーム</h1>
+    <h1>打打打</h1>
 
-    <div id="game-container">
-        <div id="target-letter" class="target-display">
-            Press Start
+    <div id="main-content">
+        <!-- 名前入力画面 -->
+        <div id="name-input-screen">
+            <h2>プレイヤー名を入力してください</h2>
+            <input type="text" id="player-name-input" maxlength="10" placeholder="名前を入力">
+            <button id="confirm-name-button">決定</button>
         </div>
 
-        <div id="info-panel">
+        <!-- ゲーム画面 -->
+        <div id="game-container" class="hidden">
             <div class="info-box">
-                TIME: <span id="time-display">20</span>
+                SCORE: <span class="score-display" id="score-display">0</span>
             </div>
-            <div class="info-box">
-                SCORE: <span id="score-display">0</span>
+            <div id="target-letter" class="target-display">
+                Start
             </div>
+
+            <div id="info-panel">
+                <div class="info-box">
+                    TIME: <span id="time-display">20</span>
+                </div>
+            </div>
+
+            <button id="start-button">START</button>
+
+            <div id="button-container" class="hidden">
+                <button id="home-button">ホームに戻る</button>
+            </div>
+
+            <div id="result-display" class="hidden"></div>
         </div>
 
-        <button id="start-button">START</button>
-        
-        <div id="result-display" class="hidden"></div>
+        <!-- ランキング表示エリア -->
+        <div id="ranking-container">
+            <h2>ランキング</h2>
+            <div id="ranking-list">
+                <div class="ranking-item ranking-header">
+                    <span class="rank-number">順位</span>
+                    <span class="rank-name">名前</span>
+                    <span class="rank-score">スコア</span>
+                </div>
+                <div class="ranking-item" data-rank="1">
+                    <span class="rank-number">1位</span>
+                    <span class="rank-name">---</span>
+                    <span class="rank-score">-</span>
+                </div>
+                <div class="ranking-item" data-rank="2">
+                    <span class="rank-number">2位</span>
+                    <span class="rank-name">---</span>
+                    <span class="rank-score">-</span>
+                </div>
+                <div class="ranking-item" data-rank="3">
+                    <span class="rank-number">3位</span>
+                    <span class="rank-name">---</span>
+                    <span class="rank-score">-</span>
+                </div>
+                <div class="ranking-item" data-rank="4">
+                    <span class="rank-number">4位</span>
+                    <span class="rank-name">---</span>
+                    <span class="rank-score">-</span>
+                </div>
+                <div class="ranking-item" data-rank="5">
+                    <span class="rank-number">5位</span>
+                    <span class="rank-name">---</span>
+                    <span class="rank-score">-</span>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script src="game.js"></script>
